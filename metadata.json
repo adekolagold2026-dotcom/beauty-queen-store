@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Kora",
+  "description": "Contemporary bespoke fashion house, seasonal lookbook, and private client enquiry portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
