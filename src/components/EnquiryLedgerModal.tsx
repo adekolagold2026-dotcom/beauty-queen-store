@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Download, Trash2, X } from 'lucide-react';
 import { EnquiryStatus, SubmittedEnquiry } from '../types/fashion';
 
@@ -34,6 +34,17 @@ export function EnquiryLedgerModal({
 }: EnquiryLedgerModalProps) {
   const [filter, setFilter] = useState<'All' | EnquiryStatus>('All');
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 

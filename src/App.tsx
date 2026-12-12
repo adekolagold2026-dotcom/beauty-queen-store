@@ -18,11 +18,12 @@ import {
   SubmittedEnquiry,
 } from './types/fashion';
 
-const STORAGE_KEY = 'atelier_kora_enquiries_v1';
+const STORAGE_KEY = 'beauty_queen_store_enquiries_v1';
+const LEGACY_STORAGE_KEY = 'atelier_kora_enquiries_v1';
 
 function loadSavedEnquiries(): SubmittedEnquiry[] {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (!raw) return [];
     const parsed = JSON.parse(raw);
     return Array.isArray(parsed) ? parsed : [];
@@ -34,6 +35,7 @@ function loadSavedEnquiries(): SubmittedEnquiry[] {
 export default function App() {
   const [enquiries, setEnquiries] = useState<SubmittedEnquiry[]>(() => loadSavedEnquiries());
   const [preselectedPieceTitle, setPreselectedPieceTitle] = useState<string | null>(null);
+  const [formTriggerNonce, setFormTriggerNonce] = useState(0);
   const [ledgerOpen, setLedgerOpen] = useState(false);
   const nameInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -46,12 +48,10 @@ export default function App() {
   }, [enquiries]);
 
   const scrollToEnquiryForm = () => {
+    setFormTriggerNonce((prev) => prev + 1);
     const el = document.getElementById('enquiry-form');
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
-      setTimeout(() => {
-        nameInputRef.current?.focus({ preventScroll: true });
-      }, 350);
     }
   };
 
@@ -106,6 +106,7 @@ export default function App() {
 
         <EnquiryFormSection
           preselectedPieceTitle={preselectedPieceTitle}
+          formTriggerNonce={formTriggerNonce}
           onClearPreselectedPiece={() => setPreselectedPieceTitle(null)}
           onSubmitEnquiry={handleSubmitEnquiry}
           savedCount={enquiries.length}

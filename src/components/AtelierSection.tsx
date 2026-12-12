@@ -13,11 +13,11 @@ export function AtelierSection({ onEnquireClick }: AtelierSectionProps) {
   const testimonial = CLIENT_TESTIMONIALS[0];
 
   return (
-    <section id="bespoke" className="border-b border-[#E5E5E0] bg-[#F3F3F1]">
+    <section id="bespoke" className="scroll-mt-20 border-b border-[#E5E5E0] bg-[#F3F3F1]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-stretch">
           {/* Left: Craftsmanship Visual + Quantified Turnaround Strip */}
-          <div id="atelier" className="lg:col-span-6 flex flex-col justify-between gap-8">
+          <div id="atelier" className="scroll-mt-20 lg:col-span-6 flex flex-col justify-between gap-8">
             <div className="aspect-[4/3] w-full overflow-hidden bg-[#FAFAFA] border border-[#E5E5E0]">
               <ResilientImage
                 src={ATELIER_CRAFTSMANSHIP_IMAGE.src}
@@ -78,7 +78,7 @@ export function AtelierSection({ onEnquireClick }: AtelierSectionProps) {
 
             {/* Attributable Client Testimonial adjacent to Bespoke Claims */}
             <div className="mt-8 pt-6">
-              <blockquote className="text-sm text-[#141413] leading-relaxed italic font-serif text-lg">
+              <blockquote className="text-[#141413] leading-relaxed italic font-serif text-lg">
                 “{testimonial.quote}”
               </blockquote>
               <div className="mt-3 flex flex-wrap items-center justify-between gap-4">

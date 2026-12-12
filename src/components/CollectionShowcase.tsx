@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { COLLECTION_PIECES } from '../data/collections';
 import { CollectionCategory, CollectionPiece } from '../types/fashion';
@@ -14,6 +14,17 @@ export function CollectionShowcase({ onEnquireForPiece }: CollectionShowcaseProp
   const [selectedCategory, setSelectedCategory] = useState<CollectionCategory>('All');
   const [activePiece, setActivePiece] = useState<CollectionPiece | null>(null);
 
+  useEffect(() => {
+    if (!activePiece) return;
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setActivePiece(null);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [activePiece]);
+
   const filteredPieces =
     selectedCategory === 'All'
       ? COLLECTION_PIECES
@@ -27,7 +38,7 @@ export function CollectionShowcase({ onEnquireForPiece }: CollectionShowcaseProp
     }).format(price);
 
   return (
-    <section id="collections" className="border-b border-[#E5E5E0] bg-[#FAFAFA]">
+    <section id="collections" className="scroll-mt-20 border-b border-[#E5E5E0] bg-[#FAFAFA]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
         {/* Section Header + Filter Controls */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-10 border-b border-[#E5E5E0]">

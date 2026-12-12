@@ -32,7 +32,7 @@ const ATELIER_HIGHLIGHTS = [
 
 export function HeroSection({ onEnquireClick, onExploreCollections }: HeroSectionProps) {
   return (
-    <section id="top" className="border-b border-[#E5E5E0]">
+    <section id="top" className="scroll-mt-20 border-b border-[#E5E5E0]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 pt-10 pb-12 lg:py-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
           {/* Left Editorial Column */}

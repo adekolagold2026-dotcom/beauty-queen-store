@@ -13,7 +13,7 @@ export const ATELIER_CRAFTSMANSHIP_IMAGE = {
 export const COLLECTION_PIECES: CollectionPiece[] = [
   {
     id: 'piece-sorelle-coat',
-    code: 'AK-AW26-01',
+    code: 'BQS-AW26-01',
     title: 'Sorelle Double-Breasted Overcoat',
     category: 'Outerwear',
     season: 'Autumn / Winter 2026',
@@ -31,7 +31,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
   },
   {
     id: 'piece-celeste-gown',
-    code: 'AK-AW26-04',
+    code: 'BQS-AW26-04',
     title: 'Celeste Bias-Cut Silk Gown',
     category: 'Eveningwear',
     season: 'Autumn / Winter 2026',
@@ -49,7 +49,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
   },
   {
     id: 'piece-monolith-suit',
-    code: 'AK-AW26-07',
+    code: 'BQS-AW26-07',
     title: 'Monolith Obsidian Two-Piece Suit',
     category: 'Tailoring',
     season: 'Autumn / Winter 2026',
@@ -67,7 +67,7 @@ export const COLLECTION_PIECES: CollectionPiece[] = [
   },
   {
     id: 'piece-verona-bridal',
-    code: 'AK-BR26-02',
+    code: 'BQS-BR26-02',
     title: 'Verona Sculpted Crepe & Organza Cape',
     category: 'Bridal',
     season: 'Bridal Capsule 2026',

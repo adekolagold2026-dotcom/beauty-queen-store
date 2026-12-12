@@ -12,6 +12,7 @@ import {
 
 interface EnquiryFormSectionProps {
   preselectedPieceTitle: string | null;
+  formTriggerNonce: number;
   onClearPreselectedPiece: () => void;
   onSubmitEnquiry: (data: EnquiryFormData) => SubmittedEnquiry;
   savedCount: number;
@@ -73,6 +74,7 @@ type FormErrors = Partial<Record<keyof EnquiryFormData, string>>;
 
 export function EnquiryFormSection({
   preselectedPieceTitle,
+  formTriggerNonce,
   onClearPreselectedPiece,
   onSubmitEnquiry,
   savedCount,
@@ -83,6 +85,15 @@ export function EnquiryFormSection({
   const [errors, setErrors] = useState<FormErrors>({});
   const [receipt, setReceipt] = useState<SubmittedEnquiry | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
+
+  useEffect(() => {
+    if (formTriggerNonce > 0) {
+      setReceipt(null);
+      setTimeout(() => {
+        nameInputRef.current?.focus({ preventScroll: true });
+      }, 360);
+    }
+  }, [formTriggerNonce, nameInputRef]);
 
   useEffect(() => {
     if (preselectedPieceTitle) {
@@ -99,7 +110,7 @@ export function EnquiryFormSection({
               : 'Ready-to-Wear Order',
       }));
     }
-  }, [preselectedPieceTitle]);
+  }, [preselectedPieceTitle, formTriggerNonce]);
 
   const validate = (data: EnquiryFormData): FormErrors => {
     const nextErrors: FormErrors = {};
@@ -161,6 +172,12 @@ export function EnquiryFormSection({
 
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      const firstErrorKey = Object.keys(validationErrors)[0];
+      const firstErrorEl = document.getElementById(firstErrorKey);
+      if (firstErrorEl) {
+        firstErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstErrorEl.focus({ preventScroll: true });
+      }
       return;
     }
 
@@ -190,10 +207,11 @@ export function EnquiryFormSection({
     }
   };
 
-  const minDateString = new Date().toISOString().split('T')[0];
+  const now = new Date();
+  const minDateString = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
 
   return (
-    <section id="enquiry-form" className="bg-[#FAFAFA] border-b border-[#E5E5E0]">
+    <section id="enquiry-form" className="scroll-mt-20 bg-[#FAFAFA] border-b border-[#E5E5E0]">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-12 py-16 lg:py-24">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
           {/* Left Column: Studio Contact Details & Enquiry Ledger Access */}
